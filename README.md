@@ -1,2 +1,2 @@
 # Boussole-Universitaire
-Projet Professionnel Etudiant partie 2
+Projet Professionnel Etudiant deuxième partie
