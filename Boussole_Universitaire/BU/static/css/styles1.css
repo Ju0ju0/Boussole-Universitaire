@@ -1,0 +1,22 @@
+body {
+    background-color: #e9f7f9; /* Couleur de fond douce */
+}
+
+.card {
+    border: none; /* Supprimez la bordure */
+    border-radius: 10px; /* Coins arrondis */
+}
+
+h2 {
+    font-weight: bold; /* Gras pour le titre */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Couleur principale */
+    border-color: #007bff; /* Couleur de la bordure */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Couleur au survol */
+    border-color: #0056b3; /* Couleur de la bordure au survol */
+}

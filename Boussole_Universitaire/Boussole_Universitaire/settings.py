@@ -33,6 +33,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'BU',
+    'import_export',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -80,7 +81,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'BU',  # Nom de votre base de données
         'USER': 'root',  # Remplacez par votre nom d'utilisateur MySQL
-        'PASSWORD': 'Beki@02#',  # Remplacez par votre mot de passe MySQL
+        'PASSWORD': 'Beki02',  # Remplacez par votre mot de passe MySQL
         'HOST': 'localhost',  # Ou l'adresse IP de votre serveur MySQL
         'PORT': '3306',  # Port par défaut de MySQL
     }
@@ -119,11 +120,12 @@ USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR / 'static')  
+    os.path.join(BASE_DIR, 'BU', 'static'),  # Chemin correct vers le dossier static
 ]
 
 # Default primary key field type
