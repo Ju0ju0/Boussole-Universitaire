@@ -35,3 +35,12 @@ def Connexion(request):
     else:
         form = FormulaireConnexion()
     return render(request, 'BU/Pages/Connexion.html', {'form': form})
+
+def Universites(request):
+    return render(request, 'BU/Universites.html')
+
+def contact(request):
+    return render(request, 'BU/contact.html')
+
+def Services(request):
+    return render(request, 'BU/services.html')
