@@ -1,0 +1,33 @@
+{% extends "BU/Admin/base_admin.html" %}
+
+{% load static %}
+{% block content %}
+<h1 class="mt-4">Liste des Universités</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ecole</th>
+            <th>Domaine</th>
+            <th>Etablissement</th>
+            <th>Grade</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for universite in universites %}
+        <tr>
+            <td>{{ universite.id_universite }}</td>
+            <td>{{ universite.ecole }}</td>
+            <td>{{ universite.domaine }}</td>
+            <td>{{ universite.etablissement }}</td>
+            <td>{{ universite.grade }}</td>
+            <td>
+                <a href="{% url 'modifier_universite' universite.id_universite %}">Modifier</a>
+                <a href="{% url 'supprimer_universite' universite.id_universite %}">Supprimer</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
