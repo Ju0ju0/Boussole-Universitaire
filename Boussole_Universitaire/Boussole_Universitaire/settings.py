@@ -81,9 +81,9 @@ WSGI_APPLICATION = 'Boussole_Universitaire.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'BU',  # Nom de votre base de données
-        'USER': 'root',  # Remplacez par votre nom d'utilisateur MySQL
-        'PASSWORD': 'Beki02',  # Remplacez par votre mot de passe MySQL
+        'NAME': 'bu',  # Nom de votre base de données
+        'USER': 'Justine',  # Remplacez par votre nom d'utilisateur MySQL
+        'PASSWORD': 'ju0ju0',  # Remplacez par votre mot de passe MySQL
         'HOST': 'localhost',  # Ou l'adresse IP de votre serveur MySQL
         'PORT': '3306',  # Port par défaut de MySQL
     }

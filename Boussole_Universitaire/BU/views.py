@@ -6,6 +6,8 @@ from django.http import HttpResponse
 from .admin import UniversiteResource 
 from tablib import Dataset
 from django.urls import reverse
+import pandas as pd
+import numpy as np
 
 # Create your views here.
 def index(request):
@@ -42,10 +44,30 @@ def Connexion(request):
     return render(request, 'BU/Admin/Connexion.html', {'form': form})
 
 def Universites(request):
-    return render(request, 'BU/Universites.html')
+    universites = Universite.objects.all()
+    champs = ['id_universite', 'ecole', 'domaine', 'etablissement', 'grade', 'mention', 'specialite', 'matieres']
+    universites_excel = []
+    if request.method == 'POST' and request.FILES.get('excel_file'):
+        excel_file = request.FILES['excel_file']
+        try:
+            df = pd.read_excel(excel_file)
+            df.columns = [col.lower().replace('é', 'e').replace('è', 'e').replace('ê', 'e').replace('à', 'a').replace('ç', 'c').replace('ï', 'i').replace('ô', 'o').replace('û', 'u').replace('â', 'a').replace('î', 'i').replace('ù', 'u').replace('ë', 'e').replace(' ', '').replace('_', '') for col in df.columns]
+            df = df.replace({np.nan: ''})
+            universites_excel = df.to_dict(orient='records')
+        except Exception as e:
+            universites_excel = []
+    return render(request, 'BU/Universites.html', {'universites': universites, 'champs': champs, 'universites_excel': universites_excel})
 
 def contact(request):
-    return render(request, 'BU/contact.html')
+    message_envoye = False
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        subject = request.POST.get('subject')
+        message = request.POST.get('message')
+        # Ici tu peux traiter le message (envoi email, sauvegarde, etc.)
+        message_envoye = True
+    return render(request, 'BU/contact.html', {'message_envoye': message_envoye})
 
 def Services(request):
     return render(request, 'BU/services.html')
@@ -60,18 +82,33 @@ def liste_universites(request):
 def import_universite(request):
     message = ""
     errors = None
+    champs = ['id_universite', 'ecole', 'domaine', 'etablissement', 'grade', 'mention', 'specialite', 'matieres']
+    universites_excel = []
     if request.method == 'POST':
-        file = request.FILES['file']
-        resource = UniversiteResource()
-        dataset = Dataset()
-        dataset.load(file.read(), format='xlsx')
-
-        result = resource.import_data(dataset, dry_run=True)
-        if not result.has_errors():
-            resource.import_data(dataset, dry_run=False)
-            # Redirige vers la liste après succès
-            return redirect('liste_universites')
+        excel_file = request.FILES.get('excel_file')
+        if not excel_file:
+            message = "Aucun fichier reçu."
         else:
-            message = "Erreur lors de l'importation!"
-            errors = result.row_errors()
-    return render(request, 'BU/Admin/import_universite.html', {'message': message, 'errors': errors})
+            try:
+                df = pd.read_excel(excel_file)
+                df.columns = [col.lower().replace('é', 'e').replace('è', 'e').replace('ê', 'e').replace('à', 'a').replace('ç', 'c').replace('ï', 'i').replace('ô', 'o').replace('û', 'u').replace('â', 'a').replace('î', 'i').replace('ù', 'u').replace('ë', 'e').replace(' ', '').replace('_', '') for col in df.columns]
+                df = df.replace({np.nan: ''})
+                universites_excel = df.to_dict(orient='records')
+                for _, row in df.iterrows():
+                    Universite.objects.create(
+                        ecole=row.get('ecole', ''),
+                        domaine=row.get('domaine', ''),
+                        etablissement=row.get('etablissement', ''),
+                        grade=row.get('grade', ''),
+                        mention=row.get('mention', ''),
+                        specialite=row.get('specialite', ''),
+                        matieres=row.get('matieres', '')
+                    )
+                message = "Importation réussie. Voici les universités importées :"
+            except Exception as e:
+                message = f"Erreur lors de l'import : {e}"
+    universites = Universite.objects.all()
+    return render(request, 'BU/Universites.html', {'universites': universites, 'message': message, 'errors': errors, 'champs': champs, 'universites_excel': universites_excel})
+
+def temoignages(request):
+    return render(request, 'BU/temoignages.html')

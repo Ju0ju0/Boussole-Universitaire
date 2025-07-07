@@ -49,11 +49,11 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="index.html" class="active">Accueil</a></li>
-          <li><a href="agents.html">Listes des universités</a></li>
-          <li><a href="about.html"></a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="properties.html">Properties</a></li>
+          <li><a href="{% url 'index' %}" class="active">Accueil</a></li>
+          <li><a href="{% url 'Universites' %}">Listes des universités</a></li>
+          <li><a href="#">Comparer</a></li>
+          <li><a href="{% url 'temoignages' %}">Témoignages</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
           <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="#">Dropdown 1</a></li>
@@ -71,7 +71,6 @@
               <li><a href="#">Dropdown 4</a></li>
             </ul>
           </li>
-          <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -87,34 +86,33 @@
       <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
 
         <div class="carousel-item active">
-          <img src="{% static 'assets/img/hero-carousel/hero-carousel-1.jpeg' %}" alt="">
+          <img src="{% static 'assets/img/hero-carousel/hero-carousel-1.jpeg' %}" alt="" class="hero-img-small">
           <div class="carousel-container">
             <div>
-              <h1>Trouvez l'université qui vous correspond au Togo</h1>
+              <h1>Choisissez l'université qui vous convient le plus au Togo selon vos objectifs.</h1>
               <h6>Boussole Universitaire est votre guide pour explorer les options d'études supérieures au Togo. Trouvez les informations essentielles pour faire le meilleur choix.</h6>
-              <a href="Universites.html" class="btn-get-started">Découvrez les universités</a>
             </div>
           </div>
         </div><!-- End Carousel Item -->
 
         <div class="carousel-item">
-          <img src="{% static 'assets/img/hero-carousel/hero-carousel-2.jpeg' %}" alt="">
+          <img src="{% static 'assets/img/hero-carousel/hero-carousel-2.jpeg' %}" alt="" class="hero-img-small">
           <div class="carousel-container">
             <div>
               <h1>Trouvez l'université qui vous correspond au Togo</h1>
               <h6>Boussole Universitaire est votre guide pour explorer les options d'études supérieures au Togo. Trouvez les informations essentielles pour faire le meilleur choix.</h6>
-              <a href="Universites.html" class="btn-get-started">Découvrez les universités</a>
+              <a href="{% url 'Universites' %}" class="btn-get-started">Découvrez les universités</a>
             </div>
           </div>
         </div><!-- End Carousel Item -->
 
         <div class="carousel-item">
-          <img src="{% static 'assets/img/hero-carousel/hero-carousel-3.jpeg' %}" alt="">
+          <img src="{% static 'assets/img/hero-carousel/hero-carousel-3.jpeg' %}" alt="" class="hero-img-small">
           <div class="carousel-container">
             <div>
               <h1>Trouvez l'université qui vous correspond au Togo</h1>
               <h6>Boussole Universitaire est votre guide pour explorer les options d'études supérieures au Togo. Trouvez les informations essentielles pour faire le meilleur choix.</h6>
-              <a href="Universites.html" class="btn-get-started">Découvrez les universités</a>
+              <a href="{% url 'Universites' %}" class="btn-get-started">Découvrez les universités</a>
             </div>
           </div>
         </div><!-- End Carousel Item -->
@@ -134,12 +132,12 @@
     </section><!-- /Hero Section -->
 
     <!-- Services Section -->
-    <section id="services" class="services section">
+    <section id="comparer" class="services section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Universités Populaires</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <h2> Universités Populaires. </h2>
+        <p> Découvrez les universités qui suscitent plus l'intérêt des bacheliers. Comparez les offres et faites votre choix éclairé en fonction de vos besoins, ambitions pour votre avenir académique. </p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -148,73 +146,62 @@
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="service-item  position-relative">
-              <div class="pic"><img src="{% static 'assets/img/team/team-1.jpg' %}" class="img-fluid" alt=""></div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Nesciunt Mete</h3>
+              <div class="pic"><img src="{% static 'assets/img/team/UL.jpg' %}" class="img-fluid" alt=""></div>
+              <a href="{% url 'Universites' %}" class="stretched-link">
+                <h3>Université de Lomé</h3>
               </a>
-              <p>Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure perferendis tempore et consequatur.</p>
+              <p> L’Université de Lomé figure parmi les choix les plus privilégiés des bacheliers togolais. Grâce à son offre diversifiée et à sa reconnaissance internationale, elle constitue une étape décisive vers un avenir académique prometteur. </p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-broadcast"></i>
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Eosle Commodi</h3>
+              <div class="pic"><img src="{% static 'assets/img/team/UK.jpg' %}" class="img-fluid" alt=""></div>
+              <a href="{% url 'Universites' %}" class="stretched-link">
+                <h3>Université de Kara</h3>
               </a>
-              <p>Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum hic non ut nesciunt dolorem.</p>
+              <p> Située au nord du Togo, l’Université de Kara contribue activement au développement régional en formant des étudiants engagés dans des domaines tels que les sciences humaines, l’agronomie ou encore l’économie appliquée. </p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-easel"></i>
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Ledo Markt</h3>
+              <div class="pic"><img src="{% static 'assets/img/team/UCAO.jpg' %}" class="img-fluid" alt=""></div>
+              <a href="{% url 'Universites' %}" class="stretched-link">
+                <h3>UCAO-UUT (Université Catholique de l’Afrique de l’Ouest – Unité Universitaire de Togo)</h3>
               </a>
-              <p>Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas adipisci eos earum corrupti.</p>
+              <p> Alliant excellence académique et valeurs éthiques, l’UCAO-TG propose un encadrement personnalisé et des formations pluridisciplinaires ancrées dans la réalité professionnelle. </p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
             <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-bounding-box-circles"></i>
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Asperiores Commodit</h3>
+              <div class="pic"><img src="{% static 'assets/img/team/IPNET.jpg' %}" class="img-fluid" alt=""></div>
+              <a href="{% url 'Universites' %}" class="stretched-link">
+                <h3>IPNET </h3>
               </a>
-              <p>Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit provident adipisci neque.</p>
+              <p> Spécialisé dans les filières techniques et technologiques, IPNET s’engage pour une formation pratique, axée sur l’innovation, l’entrepreneuriat et l’insertion rapide des diplômés. </p>
               <a href="service-details.html" class="stretched-link"></a>
             </div>
           </div><!-- End Service Item -->
 
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-calendar4-week"></i>
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Velit Doloremque</h3>
+              <div class="pic"><img src="{% static 'assets/img/team/Esgis-3.jpg' %}" class="img-fluid" alt=""></div>
+              <a href="{% url 'Universites' %}" class="stretched-link">
+                <h3> ESGIS (École Supérieure de Gestion d’Informatique et des Sciences) </h3>
               </a>
-              <p>Cumque et suscipit saepe. Est maiores autem enim facilis ut aut ipsam corporis aut. Sed animi at autem alias eius labore.</p>
-              <a href="service-details.html" class="stretched-link"></a>
+              <p> Établissement privé de renom, ESGIS forme chaque année des profils compétents en gestion, informatique, droit et communication, avec une forte ouverture vers le monde professionnel. </p>
             </div>
           </div><!-- End Service Item -->
 
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
             <div class="service-item position-relative">
-              <div class="icon">
-                <i class="bi bi-chat-square-text"></i>
-              </div>
-              <a href="service-details.html" class="stretched-link">
-                <h3>Dolori Architecto</h3>
+              <div class="pic"><img src="{% static 'assets/img/team/IADSS.jpg' %}" class="img-fluid" alt=""></div>
+              <a href="{% url 'Universites' %}" class="stretched-link">
+                <h3> IADSS (Institut Africain de Développement des Sciences et de la Santé) </h3>
               </a>
-              <p>Hic molestias ea quibusdam eos. Fugiat enim doloremque aut neque non et debitis iure. Corrupti recusandae ducimus enim.</p>
+              <p> Spécialisé dans les formations en sciences, santé et technologies numériques, l’IADSS forme des professionnels recherchés sur le marché africain et international, avec un enseignement axé sur la rigueur, la compétence technique et l’innovation. </p>
               <a href="service-details.html" class="stretched-link"></a>
             </div>
           </div><!-- End Service Item -->
@@ -224,202 +211,6 @@
       </div>
 
     </section><!-- /Services Section -->
-
-    <!-- Agents Section -->
-    <section id="agents" class="agents section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Our Agents</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-5">
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="member">
-              <div class="pic"><img src="{% static 'assets/img/team/team-1.jpg' %}" class="img-fluid" alt=""></div>
-              <div class="member-info">
-                <h4>Walter White</h4>
-                <span>Chief Executive Officer</span>
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter-x"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Team Member -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="member">
-              <div class="pic"><img src="{% static 'assets/img/team/team-2.jpg' %}" class="img-fluid" alt=""></div>
-              <div class="member-info">
-                <h4>Sarah Jhonson</h4>
-                <span>Rent Manager</span>
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter-x"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Team Member -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="member">
-              <div class="pic"><img src="{% static 'assets/img/team/team-3.jpg' %}" class="img-fluid" alt=""></div>
-              <div class="member-info">
-                <h4>William Anderson</h4>
-                <span>Sale manager<br></span>
-                <div class="social">
-                  <a href=""><i class="bi bi-twitter-x"></i></a>
-                  <a href=""><i class="bi bi-facebook"></i></a>
-                  <a href=""><i class="bi bi-instagram"></i></a>
-                  <a href=""><i class="bi bi-linkedin"></i></a>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Team Member -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Agents Section -->
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              },
-              "breakpoints": {
-                "320": {
-                  "slidesPerView": 1,
-                  "spaceBetween": 40
-                },
-                "1200": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 1
-                }
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                </p>
-                <div class="profile mt-auto">
-                  <img src="{% static 'assets/img/testimonials/testimonials-1.jpg' %}" class="testimonial-img" alt="">
-                  <h3>Saul Goodman</h3>
-                  <h4>Ceo &amp; Founder</h4>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
-                </p>
-                <div class="profile mt-auto">
-                  <img src="{% static 'assets/img/testimonials/testimonials-2.jpg' %}" class="testimonial-img" alt="">
-                  <h3>Sara Wilsson</h3>
-                  <h4>Designer</h4>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                </p>
-                <div class="profile mt-auto">
-                  <img src="{% static 'assets/img/testimonials/testimonials-3.jpg' %}" class="testimonial-img" alt="">
-                  <h3>Jena Karlis</h3>
-                  <h4>Store Owner</h4>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                </p>
-                <div class="profile mt-auto">
-                  <img src="{% static 'assets/img/testimonials/testimonials-4.jpg' %}" class="testimonial-img" alt="">
-                  <h3>Matt Brandon</h3>
-                  <h4>Freelancer</h4>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p>
-                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                </p>
-                <div class="profile mt-auto">
-                  <img src="{% static 'assets/img/testimonials/testimonials-5.jpg' %}" class="testimonial-img" alt="">
-                  <h3>John Larson</h3>
-                  <h4>Entrepreneur</h4>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-  </main>
 
   <footer id="footer" class="footer light-background">
 
