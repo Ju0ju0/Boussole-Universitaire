@@ -107,8 +107,55 @@ def import_universite(request):
                 message = "Importation réussie. Voici les universités importées :"
             except Exception as e:
                 message = f"Erreur lors de l'import : {e}"
-    universites = Universite.objects.all()
-    return render(request, 'BU/Universites.html', {'universites': universites, 'message': message, 'errors': errors, 'champs': champs, 'universites_excel': universites_excel})
+    # Ne pas récupérer la liste des universités ici
+    return render(request, 'BU/Admin/import_universite.html', {
+        'message': message,
+        'errors': errors,
+        'champs': champs,
+        'universites_excel': universites_excel
+    })
 
 def temoignages(request):
     return render(request, 'BU/temoignages.html')
+
+def modifier_universite(request, id_universite):
+    universite = Universite.objects.get(id_universite=id_universite)
+    if request.method == 'POST':
+        universite.ecole = request.POST.get('ecole', universite.ecole)
+        universite.domaine = request.POST.get('domaine', universite.domaine)
+        universite.etablissement = request.POST.get('etablissement', universite.etablissement)
+        universite.grade = request.POST.get('grade', universite.grade)
+        universite.mention = request.POST.get('mention', universite.mention)
+        universite.specialite = request.POST.get('specialite', universite.specialite)
+        universite.matieres = request.POST.get('matieres', universite.matieres)
+        universite.save()
+        return redirect('liste_universites')
+    return render(request, 'BU/Admin/modifier_universite.html', {'universite': universite})
+
+def supprimer_universite(request, id_universite):
+    universite = Universite.objects.get(id_universite=id_universite)
+    if request.method == 'POST':
+        universite.delete()
+        return redirect('liste_universites')
+    return render(request, 'BU/Admin/supprimer_universite.html', {'universite': universite})
+
+def ajouter_universite(request):
+    if request.method == 'POST':
+        ecole = request.POST.get('ecole')
+        domaine = request.POST.get('domaine')
+        etablissement = request.POST.get('etablissement')
+        grade = request.POST.get('grade')
+        mention = request.POST.get('mention')
+        specialite = request.POST.get('specialite')
+        matieres = request.POST.get('matieres')
+        Universite.objects.create(
+            ecole=ecole,
+            domaine=domaine,
+            etablissement=etablissement,
+            grade=grade,
+            mention=mention,
+            specialite=specialite,
+            matieres=matieres
+        )
+        return redirect('liste_universites')
+    return render(request, 'BU/Admin/ajouter_universite.html')

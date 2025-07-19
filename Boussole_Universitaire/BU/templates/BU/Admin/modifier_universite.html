@@ -1,0 +1,22 @@
+{% extends 'BU/Admin/base_admin.html' %}
+{% block content %}
+<h2>Modifier l'université</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>École :</label>
+    <input type="text" name="ecole" value="{{ universite.ecole }}"><br>
+    <label>Domaine :</label>
+    <input type="text" name="domaine" value="{{ universite.domaine }}"><br>
+    <label>Établissement :</label>
+    <input type="text" name="etablissement" value="{{ universite.etablissement }}"><br>
+    <label>Grade :</label>
+    <input type="text" name="grade" value="{{ universite.grade }}"><br>
+    <label>Mention :</label>
+    <input type="text" name="mention" value="{{ universite.mention }}"><br>
+    <label>Spécialité :</label>
+    <input type="text" name="specialite" value="{{ universite.specialite }}"><br>
+    <label>Matières :</label>
+    <input type="text" name="matieres" value="{{ universite.matieres }}"><br>
+    <button type="submit">Enregistrer</button>
+</form>
+{% endblock %}

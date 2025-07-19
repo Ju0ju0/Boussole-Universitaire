@@ -1,0 +1,38 @@
+{% extends "BU/Admin/base_admin.html" %}
+
+{% block content %}
+<h2 class="mt-4 mb-4 text-center">Ajouter une université</h2>
+<form method="post" class="card p-4 shadow" style="max-width: 600px; margin: auto;">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="ecole" class="form-label">École</label>
+        <input type="text" class="form-control" id="ecole" name="ecole" required>
+    </div>
+    <div class="mb-3">
+        <label for="domaine" class="form-label">Domaine</label>
+        <input type="text" class="form-control" id="domaine" name="domaine" required>
+    </div>
+    <div class="mb-3">
+        <label for="etablissement" class="form-label">Établissement</label>
+        <input type="text" class="form-control" id="etablissement" name="etablissement" required>
+    </div>
+    <div class="mb-3">
+        <label for="grade" class="form-label">Grade</label>
+        <input type="text" class="form-control" id="grade" name="grade" required>
+    </div>
+    <div class="mb-3">
+        <label for="mention" class="form-label">Mention</label>
+        <input type="text" class="form-control" id="mention" name="mention">
+    </div>
+    <div class="mb-3">
+        <label for="specialite" class="form-label">Spécialité</label>
+        <input type="text" class="form-control" id="specialite" name="specialite">
+    </div>
+    <div class="mb-3">
+        <label for="matieres" class="form-label">Matières</label>
+        <input type="text" class="form-control" id="matieres" name="matieres">
+    </div>
+    <button type="submit" class="btn btn-primary">Ajouter</button>
+    <a href="{% url 'liste_universites' %}" class="btn btn-secondary ms-2">Annuler</a>
+</form>
+{% endblock %}

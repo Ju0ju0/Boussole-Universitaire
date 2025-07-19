@@ -6,6 +6,16 @@
 {% if message %}
     <div class="alert alert-info">{{ message }}</div>
 {% endif %}
+
+{% if universites_excel %}
+    <h4>Universités importées :</h4>
+    <ul>
+        {% for uni in universites_excel %}
+            <li>{{ uni.ecole }} - {{ uni.domaine }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
 {% if errors %}
     <div class="alert alert-danger">
         <ul>
