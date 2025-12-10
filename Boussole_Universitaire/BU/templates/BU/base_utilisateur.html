@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Boussole Universitaire</title>
+    {% load static %}
+    <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+<body>
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+            <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+                <img src="{% static 'assets/img/BU.png' %}" alt="Boussole Universitaire">
+                <h1 class="sitename">Boussole Universitaire</h1>
+            </a>
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="{% url 'index' %}">Accueil</a></li>
+                    <li><a href="{% url 'Universites' %}">Listes des universités</a></li>
+                    <li><a href="#">Comparer</a></li>
+                    <li><a href="{% url 'temoignages' %}">Témoignages</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="main" style="margin-top: 80px;">
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="footer bg-light mt-5 py-3">
+        <div class="container text-center">
+            <span>&copy; 2025 Boussole Universitaire. Tous droits réservés.</span>
+        </div>
+    </footer>
+    <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+</html>

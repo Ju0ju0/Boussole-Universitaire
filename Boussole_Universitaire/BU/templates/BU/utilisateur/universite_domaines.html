@@ -1,0 +1,24 @@
+{% extends "BU/base_utilisateur.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">{{ universite.ecole }}</h2>
+    <h4 class="mb-3 text-center">Domaines disponibles</h4>
+    <div class="row justify-content-center">
+        {% if domaines %}
+            <ul class="list-group list-group-flush col-md-6">
+                {% for domaine in domaines %}
+                    <li class="list-group-item">{{ domaine }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="col-12 text-center">
+                <p>Aucun domaine renseigné pour cette université.</p>
+            </div>
+        {% endif %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'Universites' %}" class="btn btn-secondary">Retour à la liste des universités</a>
+    </div>
+</div>
+{% endblock %}

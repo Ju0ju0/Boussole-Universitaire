@@ -1,0 +1,22 @@
+{% extends "BU/Utilisateur/base_utilisateur.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header text-center bg-primary text-white">
+                    <h2>Exporter les universités</h2>
+                </div>
+                <div class="card-body text-center">
+                    <p>Cliquez sur le bouton ci-dessous pour télécharger la liste des universités.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success">Exporter</button>
+                    </form>
+                    <a href="{% url 'Universites' %}" class="btn btn-secondary mt-3">Retour à la liste</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

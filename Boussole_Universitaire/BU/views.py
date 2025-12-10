@@ -8,6 +8,8 @@ from tablib import Dataset
 from django.urls import reverse
 import pandas as pd
 import numpy as np
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfgen import canvas
 
 # Create your views here.
 def index(request):
@@ -43,20 +45,74 @@ def Connexion(request):
         form = FormulaireConnexion()
     return render(request, 'BU/Admin/Connexion.html', {'form': form})
 
+
 def Universites(request):
-    universites = Universite.objects.all()
+    # Compatible avec tous les SGBD : on filtre les doublons côté Python
+    seen = set()
+    universites_uniques = []
+    
+    for u in Universite.objects.order_by('ecole'):
+        if u.ecole not in seen:
+            universites_uniques.append(u)
+            seen.add(u.ecole)
+
     champs = ['id_universite', 'ecole', 'domaine', 'etablissement', 'grade', 'mention', 'specialite', 'matieres']
     universites_excel = []
+    images = [
+        'assets/img/team/UK.jpg',
+        'assets/img/team/IPNET.jpg',
+        'assets/img/team/IAI.jpg',
+        'assets/img/team/IADSS.jpg'
+        'assets/img/team/UL.jpg',
+        'assets/img/team/ESGIS.jpg',
+        'assets/img/team/esgis.jpg',
+        'assets/img/team/FATAD.jpg',
+        'assets/img/team/US.jpg',
+        'assets/img/team/UL.jpg',
+        'assets/img/team/UN.jpg',
+        'assets/img/team/US.jpg',
+        'assets/img/team/UL.jpg',
+        'assets/img/team/UN.jpg',
+        'assets/img/team/US.jpg',
+        'assets/img/team/UL.jpg',
+        'assets/img/team/UN.jpg',
+    ]
+
     if request.method == 'POST' and request.FILES.get('excel_file'):
         excel_file = request.FILES['excel_file']
         try:
             df = pd.read_excel(excel_file)
-            df.columns = [col.lower().replace('é', 'e').replace('è', 'e').replace('ê', 'e').replace('à', 'a').replace('ç', 'c').replace('ï', 'i').replace('ô', 'o').replace('û', 'u').replace('â', 'a').replace('î', 'i').replace('ù', 'u').replace('ë', 'e').replace(' ', '').replace('_', '') for col in df.columns]
+            df.columns = [
+                col.lower()
+                .replace('é', 'e')
+                .replace('è', 'e')
+                .replace('ê', 'e')
+                .replace('à', 'a')
+                .replace('ç', 'c')
+                .replace('ï', 'i')
+                .replace('ô', 'o')
+                .replace('û', 'u')
+                .replace('â', 'a')
+                .replace('î', 'i')
+                .replace('ù', 'u')
+                .replace('ë', 'e')
+                .replace(' ', '')
+                .replace('_', '')
+                for col in df.columns
+            ]
             df = df.replace({np.nan: ''})
             universites_excel = df.to_dict(orient='records')
         except Exception as e:
+            # Gérer l'exception, log ou afficher un message d'erreur
             universites_excel = []
-    return render(request, 'BU/Universites.html', {'universites': universites, 'champs': champs, 'universites_excel': universites_excel})
+
+    return render(request, 'BU/Universites.html', {
+        'universites': universites_uniques,
+        'champs': champs,
+        'universites_excel': universites_excel,
+        'images': images  # Ajout des images au contexte
+    })
+
 
 def contact(request):
     message_envoye = False
@@ -159,3 +215,196 @@ def ajouter_universite(request):
         )
         return redirect('liste_universites')
     return render(request, 'BU/Admin/ajouter_universite.html')
+
+def universite_domaines(request, id_universite):
+    universite = Universite.objects.get(id_universite=id_universite)
+    domaines = universite.domaine.split(',') if universite.domaine else []
+    return render(request, 'BU/Utilisateur/universite_domaines.html', {
+        'universite': universite,
+        'domaines': domaines
+    })
+
+def universite_detail(request, id_universite):
+    universite = Universite.objects.get(id_universite=id_universite)
+    domaines = Universite.objects.filter(ecole=universite.ecole)
+    domaines_list = []
+    for d in domaines:
+        domaines_list.append({
+            'nom': d.domaine,
+            'etablissement': d.etablissement,
+            'grade': d.grade,
+            'mention': d.mention,
+            'specialite': d.specialite,
+            'matieres': d.matieres,
+        })
+    universite.domaines_list = domaines_list
+    return render(request, 'BU/Utilisateur/universite_detail.html', {'universite': universite})
+
+def universite_domaine_info(request, id_universite, domaine_index):
+    universite = Universite.objects.get(id_universite=id_universite)
+    domaines = Universite.objects.filter(ecole=universite.ecole)
+    domaines_list = []
+    for d in domaines:
+        domaines_list.append({
+            'nom': d.domaine,
+            'etablissement': d.etablissement,
+            'grade': d.grade,
+            'mention': d.mention,
+            'specialite': d.specialite,
+            'matieres': d.matieres,
+        })
+    try:
+        domaine_info = domaines_list[domaine_index]
+    except IndexError:
+        domaine_info = None
+    return render(request, 'BU/Utilisateur/domaine_info.html', {
+        'universite': universite,
+        'domaine': domaine_info
+    })
+
+def import_universite(request):
+    if request.method == 'POST':
+        # Ici tu traites le formulaire d'importation
+        # ... ton code d'importation ...
+        return redirect('Connexion')  # Redirige vers la page de connexion après import
+    return render(request, 'BU/Utilisateur/import_universite.html')
+
+def export_universite(request):
+    # Exporter uniquement les domaines (pas toute l'université)
+    if request.method == 'POST':
+        domaines = Universite.objects.values(
+            'domaine', 'etablissement', 'grade', 'mention', 'specialite', 'matieres'
+        )
+        response = HttpResponse(content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="domaines.pdf"'
+        p = canvas.Canvas(response, pagesize=letter)
+        width, height = letter
+        y = height - 50
+
+        # Titre
+        p.setFont("Helvetica-Bold", 14)
+        p.drawString(50, y, "Tableau des domaines")
+        y -= 30
+
+        # En-têtes du tableau
+        headers = ["Domaine", "Etablissement", "Grade", "Mention", "Spécialité", "Matières"]
+        p.setFont("Helvetica-Bold", 10)
+        x_list = [50, 150, 270, 340, 420, 520]
+        for i, header in enumerate(headers):
+            p.drawString(x_list[i], y, header)
+        y -= 20
+        p.setFont("Helvetica", 9)
+
+        # Lignes du tableau
+        for d in domaines:
+            row = [
+                d['domaine'],
+                d['etablissement'],
+                d['grade'],
+                d['mention'],
+                d['specialite'],
+                d['matieres']
+            ]
+            for i, cell in enumerate(row):
+                p.drawString(x_list[i], y, str(cell))
+            y -= 18
+            if y < 50:
+                p.showPage()
+                y = height - 50
+                p.setFont("Helvetica-Bold", 10)
+                for i, header in enumerate(headers):
+                    p.drawString(x_list[i], y, header)
+                y -= 20
+                p.setFont("Helvetica", 9)
+        p.save()
+        return response
+    return render(request, 'BU/Utilisateur/export_universite.html')
+
+def import_domaines(request):
+    message = ""
+    errors = None
+    domaines_excel = []
+    if request.method == 'POST':
+        excel_file = request.FILES.get('excel_file')
+        if not excel_file:
+            message = "Aucun fichier reçu."
+        else:
+            try:
+                import pandas as pd
+                import numpy as np
+                df = pd.read_excel(excel_file)
+                df = df.replace({np.nan: ''})
+                domaines_excel = df.to_dict(orient='records')
+                for row in domaines_excel:
+                    Universite.objects.create(
+                        domaine =row.get('domaine', ''),                       
+                        etablissement=row.get('etablissement', ''),
+                        grade=row.get('grade', ''),
+                        mention=row.get('mention', ''),
+                        specialite=row.get('specialite', ''),
+                        matieres=row.get('matieres', '')
+                    )
+                message = "Importation des domaines réussie."
+            except Exception as e:
+                message = f"Erreur lors de l'import : {e}"
+    return render(request, 'BU/Utilisateur/import_domaines.html', {
+        'message': message,
+        'errors': errors,
+        'domaines_excel': domaines_excel
+    })
+
+def export_domaine(request, id_universite, domaine_index):
+    universite = Universite.objects.get(id_universite=id_universite)
+    domaines = Universite.objects.filter(ecole=universite.ecole)
+    domaines_list = []
+    for d in domaines:
+        domaines_list.append({
+            'domaine': d.domaine,
+            'etablissement': d.etablissement,
+            'grade': d.grade,
+            'mention': d.mention,
+            'specialite': d.specialite,
+            'matieres': d.matieres,
+        })
+    try:
+        domaine_info = domaines_list[domaine_index]
+    except IndexError:
+        domaine_info = None
+
+    if request.method == 'POST' and domaine_info:
+        from reportlab.lib.pagesizes import letter
+        from reportlab.pdfgen import canvas
+        response = HttpResponse(content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="domaine.pdf"'
+        p = canvas.Canvas(response, pagesize=letter)
+        width, height = letter
+        y = height - 50
+
+        p.setFont("Helvetica-Bold", 14)
+        p.drawString(50, y, "Informations du domaine")
+        y -= 30
+
+        headers = ["Domaine", "Etablissement", "Grade", "Mention", "Spécialité", "Matières"]
+        values = [
+            domaine_info['domaine'],
+            domaine_info['etablissement'],
+            domaine_info['grade'],
+            domaine_info['mention'],
+            domaine_info['specialite'],
+            domaine_info['matieres']
+        ]
+        p.setFont("Helvetica-Bold", 12)
+        for i, header in enumerate(headers):
+            p.drawString(50, y, f"{header} :")
+            p.setFont("Helvetica", 12)
+            p.drawString(180, y, str(values[i]))
+            y -= 25
+            p.setFont("Helvetica-Bold", 12)
+        p.save()
+        return response
+
+    # Affiche un bouton d'export dans le template
+    return render(request, 'BU/Utilisateur/export_domaine.html', {
+        'universite': universite,
+        'domaine': domaine_info
+    })

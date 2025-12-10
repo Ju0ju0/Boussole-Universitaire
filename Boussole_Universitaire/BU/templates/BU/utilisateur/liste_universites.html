@@ -1,12 +1,66 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des Universités</title>
-</head>
-<body>
-    <h1>Liste des Universités</h1>
-    <p>Cette page s'affichera lorsque vous accédez à la vue Universites.</p>
-    <!-- Ajoutez ici le contenu de la page des universités -->
-</body>
-</html>
+{% extends "BU/Utilisateur/base_utilisateur.html" %}
+{% load static %}
+{% block title %}Liste des Universités{% endblock %}
+
+{% block content %}
+<!-- ...existing code... -->
+<section id="universites-populaires" class="services section" style="margin-top: -40px;">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Universités Populaires</h2>
+    <p>Découvrez les universités qui suscitent le plus d'intérêt au Togo. Cliquez sur "Voir plus" pour accéder aux détails de chaque établissement.</p>
+  </div>
+  <div class="container">
+    <div class="row gy-4">
+      <!-- Université de Lomé -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-item position-relative">
+          <div class="pic"><img src="{% static 'assets/img/team/UL.jpg' %}" class="img-fluid" alt="Université de Lomé"></div>
+          <h3>Université de Lomé</h3>
+          <a href="{% url 'universite_detail' 1 %}" class="btn btn-outline-primary mt-2">Voir plus</a>
+        </div>
+      </div>
+      <!-- Université de Kara -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-item position-relative">
+          <div class="pic"><img src="{% static 'assets/img/team/UK.jpg' %}" class="img-fluid" alt="Université de Kara"></div>
+          <h3>Université de Kara</h3>
+          <a href="{% url 'universite_detail' 2 %}" class="btn btn-outline-primary mt-2">Voir plus</a>
+        </div>
+      </div>
+      <!-- UCAO-UUT -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-item position-relative">
+          <div class="pic"><img src="{% static 'assets/img/team/UCAO.jpg' %}" class="img-fluid" alt="UCAO-UUT"></div>
+          <h3>UCAO-UUT</h3>
+          <a href="{% url 'universite_detail' 3 %}" class="btn btn-outline-primary mt-2">Voir plus</a>
+        </div>
+      </div>
+      <!-- ESGIS -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-item position-relative">
+          <div class="pic"><img src="{% static 'assets/img/team/Esgis-3.jpg' %}" class="img-fluid" alt="ESGIS"></div>
+          <h3>ESGIS</h3>
+          <a href="{% url 'universite_detail' 4 %}" class="btn btn-outline-primary mt-2">Voir plus</a>
+        </div>
+      </div>
+      <!-- IPNET -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-item position-relative">
+          <div class="pic"><img src="{% static 'assets/img/team/IPNET.jpg' %}" class="img-fluid" alt="IPNET"></div>
+          <h3>IPNET</h3>
+          <a href="{% url 'universite_detail' 5 %}" class="btn btn-outline-primary mt-2">Voir plus</a>
+        </div>
+      </div>
+      <!-- IADSS -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+        <div class="service-item position-relative">
+          <div class="pic"><img src="{% static 'assets/img/team/IADSS.jpg' %}" class="img-fluid" alt="IADSS"></div>
+          <h3>IADSS</h3>
+          <a href="{% url 'universite_detail' 6 %}" class="btn btn-outline-primary mt-2">Voir plus</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ...existing code... -->
+{% endblock}

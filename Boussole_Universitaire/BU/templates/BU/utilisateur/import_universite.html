@@ -1,0 +1,24 @@
+{% extends "BU/Utilisateur/base_utilisateur.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header text-center bg-primary text-white">
+                    <h2>Importer des universités</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="file" class="form-label">Fichier d'importation (.csv, .xlsx...)</label>
+                            <input type="file" name="file" id="file" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Importer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
